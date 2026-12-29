@@ -5,6 +5,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 echo "==> [1/6] Installing system tools (PostgreSQL, ffmpeg, fonts, jq, ripgrep)..."
+# Remove stale Yarn apt source shipped in some devcontainer base images (missing/rotated GPG key)
+grep -rl "dl.yarnpkg.com" /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
 sudo apt-get update -qq
 sudo apt-get install -y -qq --no-install-recommends \
   postgresql \
