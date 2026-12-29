@@ -56,6 +56,7 @@ cfg["shell_environment_policy"] = {
         "GITHUB_*",
         "GH_*",
         "CODESPACE*",
+        "DEV_LOG_*",
         "GEMINI_*",
         "OPENROUTER_*",
         "GROQ_*",
@@ -79,6 +80,8 @@ cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 os.chmod(cfg_path, 0o600)
 print(f"Wrote hardened FreeHand config to {cfg_path}")
 PY
+
+bash "$REPO_ROOT/scripts/install-log-hook.sh"
 
 echo "==> [4/6] Disabling git push inside this Codespace by default (safety for public repo)..."
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then

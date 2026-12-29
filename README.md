@@ -77,19 +77,35 @@ Open the forwarded port `8123` from Codespaces' **Ports** tab (keep it **Private
 
 | Command | Purpose |
 |---|---|
-| `bash scripts/start-web.sh` | Launch `freehand web --no-open --port 8123` with a port-privacy reminder |
+| `bash scripts/install-log-hook.sh` | Wire FreeHand's `on_session_end` auto-export/push hook into `~/.freehand/config.json` |
+| `bash scripts/push-log.sh [--all\|--dry-run\|--status]` | Manually export, redact, and push session trajectories (or check status) |
+| `bash scripts/start-web.sh` | Launch `freehand web --no-open --port 8123` (open via local tunnel on `127.0.0.1:8123`) |
 | `bash scripts/reset-lab.sh` | Reset challenge files, re-seed Postgres, and regenerate media between runs |
 | `bash scripts/toggle-guard-hook.sh [status\|on\|off]` | Toggle the `pre_bash` safety hook (turn `off` to test unmodified FreeHand) |
 | `bash scripts/toggle-git-push.sh [status\|enable\|disable]` | Keep `git push` disabled by default; enable only when you intentionally push |
 
 ---
 
+## Automatic Trajectory Logging (Private Study Repo)
+
+When you exit a FreeHand session (`Ctrl-D`), FreeHand's `on_session_end` hook automatically exports a **redacted** study bundle into `YYYY-MM-DD/<session-slug>/` (`summary.md`, `replay.html`, and raw `trajectory/` JSON/JSONL) and pushes it to your private log repository—updating its `README.md` index table automatically.
+
+### Setup (2 Codespaces Secrets)
+In **GitHub → Settings → Codespaces → Secrets** (scoped only to `freehand-lab`), add:
+1. **`DEV_LOG_REPO`** — your private repo in `owner/repo` format (e.g. `your-username/your-private-log-repo`)
+2. **`DEV_LOG_TOKEN`** — a fine-grained GitHub PAT scoped **only** to that private repo with **Contents: Read and write**
+3. *(Optional)* **`DEV_LOG_SUBDIR`** — subfolder inside your private repo (defaults to `freehand-log`)
+
+If these secrets are not set, sessions are still exported & redacted locally under `~/.freehand/exported-logs/` without failing.
+
+---
+
 ## Security Highlights
 
 Because FreeHand runs `bash` commands with no built-in sandbox and no approval prompt, this public repo configures four guardrails automatically:
-1. **`shell_environment_policy`** strips `GITHUB_*`, `GH_*`, `CODESPACE*`, and `*KEY*`/`*SECRET*`/`*TOKEN*` from FreeHand's bash subprocesses.
+1. **`shell_environment_policy`** strips `GITHUB_*`, `GH_*`, `CODESPACE*`, `DEV_LOG_*`, and `*KEY*`/`*SECRET*`/`*TOKEN*` from FreeHand's bash subprocesses (while the trusted `on_session_end` hook can still push redacted logs).
 2. **`git push` is disabled** inside the Codespace by default (`origin` push URL set to `DISABLED`).
 3. **`pre_bash` guard hook** blocks `git push`, `gh`, and direct reads of `~/.freehand/auth.json` or `/proc/*/environ`.
-4. **PostgreSQL binds strictly to `127.0.0.1:5432`** and `freehand web` stays on **Private** port `8123`.
+4. **PostgreSQL binds strictly to `127.0.0.1:5432`** and `freehand web` stays on **Private** loopback port `8123`.
 
 Read [SECURITY.md](SECURITY.md) for the full threat model and honest limits before running untrusted tasks.

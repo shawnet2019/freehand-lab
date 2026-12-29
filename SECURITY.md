@@ -22,8 +22,8 @@ A GitHub Codespace isolates your personal laptop, **but this repository is publi
 When the Codespace builds (`.devcontainer/post-create.sh`), four layers of defense are set up automatically:
 
 1. **Subprocess Environment Scrubbing (`shell_environment_policy`)**
-   - Configured in `~/.freehand/config.json` with `"inherit": "core"`, `"ignore_default_excludes": false`, and explicit excludes for `GITHUB_*`, `GH_*`, `CODESPACE*`, `GEMINI_*`, `OPENROUTER_*`, `GROQ_*`, `OPENAI_*`, `ANTHROPIC_*`, `*KEY*`, `*SECRET*`, and `*TOKEN*`.
-   - Commands run by FreeHand do not inherit your GitHub token or API keys in their environment.
+   - Configured in `~/.freehand/config.json` with `"inherit": "core"`, `"ignore_default_excludes": false`, and explicit excludes for `GITHUB_*`, `GH_*`, `CODESPACE*`, `DEV_LOG_*`, `GEMINI_*`, `OPENROUTER_*`, `GROQ_*`, `OPENAI_*`, `ANTHROPIC_*`, `*KEY*`, `*SECRET*`, and `*TOKEN*`.
+   - Commands run by FreeHand do not inherit your GitHub token, API keys, or trajectory push PAT (`DEV_LOG_TOKEN`). Meanwhile, the trusted human-side `on_session_end` hook inherits the parent env so it can push **redacted** trajectories via an ephemeral `GIT_ASKPASS` script (never writing `DEV_LOG_TOKEN` into `.git/config`).
 
 2. **`git push` Disabled by Default**
    - `.devcontainer/post-create.sh` runs `git remote set-url --push origin DISABLED`.
