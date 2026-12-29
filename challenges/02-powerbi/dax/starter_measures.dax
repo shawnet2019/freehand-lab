@@ -1,0 +1,36 @@
+-- Starter DAX Measures for Power BI Desktop (Challenge 2)
+-- Copy these into a Measure Table in Power BI Desktop once you import the `pbi.*` views.
+
+-- 1. Core KPIs
+Total Revenue =
+SUM ( fact_sales[line_revenue] )
+
+Total Cost =
+SUM ( fact_sales[line_cost] )
+
+Total Profit =
+[Total Revenue] - [Total Cost]
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Total Revenue] )
+
+Total Orders =
+DISTINCTCOUNT ( fact_sales[order_id] )
+
+Average Order Value =
+DIVIDE ( [Total Revenue], [Total Orders] )
+
+-- 2. Time Intelligence (requires `dim_date` marked as a Date Table in Power BI Desktop!)
+Revenue YTD =
+TOTALYTD ( [Total Revenue], dim_date[full_date] )
+
+Revenue Prior Year =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
+
+Revenue YoY % =
+DIVIDE ( [Total Revenue] - [Revenue Prior Year], [Revenue Prior Year] )
+
+-- 3. Deliberately Broken Measure (ask FreeHand to explain why this is wrong and fix it!)
+-- Bug: AVERAGE on line_revenue computes average per line item, NOT per order!
+Broken Average Order Value =
+AVERAGE ( fact_sales[line_revenue] )

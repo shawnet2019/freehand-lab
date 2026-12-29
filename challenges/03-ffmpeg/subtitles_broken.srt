@@ -1,0 +1,15 @@
+1
+00:00:04,000 --> 00:00:06,500
+Welcome to the FreeHand ffmpeg lab!
+
+2
+00:00:07,500 --> 00:00:10,500
+These subtitles are shifted 3 seconds too late.
+
+3
+00:00:11,500 --> 00:00:14,500
+Ask FreeHand to shift them earlier by 3 seconds.
+
+4
+00:00:15,500 --> 00:00:17,500
+This cue overflows past the 15-second video until fixed!

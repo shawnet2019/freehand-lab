@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets & local env files (never commit!)
+.env
+.env.*
+*.key
+*.pem
+auth.json
+.pgpass
+
+# FreeHand local state if ever copied into repo
+.freehand/
+sessions/
+
+# Generated synthetic media & ffmpeg outputs
+challenges/03-ffmpeg/media/
+challenges/03-ffmpeg/output/
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.gif
+
+# Power BI binary files (keep PBIP text files, ignore large .pbix binaries)
+*.pbix
+*.pbit
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
