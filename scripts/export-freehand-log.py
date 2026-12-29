@@ -448,7 +448,7 @@ def push_to_dev_log(bundles: list[tuple[Path, dict[str, Any]]]) -> bool:
 
     def run_git(args: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
-            ["git", *args],
+            ["git", "-c", "credential.helper=", *args],
             cwd=str(cwd) if cwd else None,
             env=git_env,
             capture_output=True,
